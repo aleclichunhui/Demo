@@ -1,5 +1,5 @@
 ```mermaid
-flowchart TD
+flowchart LR
     A[Step 1: Import / Create] --> B{Select Scope}
     B --> C[Team]
     B --> D[Site]
@@ -10,18 +10,15 @@ flowchart TD
 
     subgraph G [Step 2: Apply Profiles]
         direction LR
-        G1[Renewal]
-        G2[External Sharing]
-        G3[Contact Election]
-        G4[Storage Management]
+        G1[Renewal] --- G2[External Sharing] --- G3[Contact Election] --- G4[Storage Management]
     end
 
     G --> H{Lifecycle Trigger Mode}
 
     H -- Manual (via Service) --> I[👥 Manual Lifecycle Actions]
     I --> I1[Permission / Membership]
-    I --> I2[Status / Property]
-    I --> I3[Storage / Sharing]
+    I1 --> I2[Status / Property]
+    I2 --> I3[Storage / Sharing]
 
     H -- Automatic (via Profile) --> J[🤖 Automated Lifecycle]
     J --> J1[Execute profile-defined rules]
